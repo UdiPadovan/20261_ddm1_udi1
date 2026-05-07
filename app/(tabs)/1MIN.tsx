@@ -1,13 +1,39 @@
-import { Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 
 export default function Screen() {
+  const cards = [
+    {
+      title: 'Hardware',
+      description:
+        'Aprenda sobre peças do computador, montagem, manutenção preventiva e identificação de componentes.',
+    },
+    {
+      title: 'Sistemas Operacionais',
+      description:
+        'Entenda o funcionamento do Windows e Linux, gerenciamento de arquivos e comandos básicos.',
+    },
+    {
+      title: 'Programação',
+      description:
+        'Conheça lógica de programação, criação de algoritmos e desenvolvimento de aplicações simples.',
+    },
+    {
+      title: 'Design Gráfico',
+      description:
+        'Aprenda a criar designs atraentes e profissionais para web.',
+    },
+  ];
+
   return (
-    <View
+    <ScrollView
       style={{
         flex: 1,
         backgroundColor: '#640ba7',
-        paddingTop: 80,
-        paddingHorizontal: 25,
+      }}
+      contentContainerStyle={{
+        paddingTop: 70,
+        paddingBottom: 40,
+        paddingHorizontal: 20,
       }}
     >
       <Text
@@ -17,30 +43,67 @@ export default function Screen() {
           fontWeight: 'bold',
           letterSpacing: 2,
           textAlign: 'center',
-          marginBottom: 80,
+          marginBottom: 15,
         }}
       >
         1MIN
       </Text>
 
-      <View
+      <Text
         style={{
-          backgroundColor: '#161616',
-          padding: 25,
-          borderRadius: 20,
+          color: '#e9d5ff',
+          fontSize: 16,
+          textAlign: 'center',
+          marginBottom: 40,
+          lineHeight: 24,
         }}
       >
-        <Text
+        Aprenda os principais fundamentos da informática de forma simples,
+        rápida e prática.
+      </Text>
+
+      {cards.map((card, index) => (
+        <View
+          key={index}
           style={{
-            color: '#f3e8ff',
-            fontSize: 18,
-            textAlign: 'center',
-            lineHeight: 28,
+            backgroundColor: '#161616',
+            padding: 22,
+            borderRadius: 20,
+            marginBottom: 20,
+
+            shadowColor: '#000',
+            shadowOffset: {
+              width: 0,
+              height: 4,
+            },
+            shadowOpacity: 0.3,
+            shadowRadius: 6,
+
+            elevation: 6,
           }}
         >
-          Aqui você aprenderá o fundamental da informática
-        </Text>
-      </View>
-    </View>
+          <Text
+            style={{
+              color: '#c084fc',
+              fontSize: 22,
+              fontWeight: 'bold',
+              marginBottom: 12,
+            }}
+          >
+            {card.title}
+          </Text>
+
+          <Text
+            style={{
+              color: '#f3e8ff',
+              fontSize: 16,
+              lineHeight: 24,
+            }}
+          >
+            {card.description}
+          </Text>
+        </View>
+      ))}
+    </ScrollView>
   );
 }
