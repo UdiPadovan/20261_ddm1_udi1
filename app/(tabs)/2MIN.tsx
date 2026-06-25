@@ -181,7 +181,7 @@ export default function Screen() {
             marginBottom: 30,
           }}
         >
-          {/* Cabeçalho */}
+          {/* tabela */}
 
           <View
             style={{
